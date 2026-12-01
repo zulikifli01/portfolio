@@ -1,0 +1,1520 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Azeez Zulikifli — Code in Progress. Systems in Mind.</title>
+
+    <!-- Editorial & Technical Google Fonts: Fraunces, Plus Jakarta Sans, IBM Plex Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ["Fraunces", "Georgia", "serif"],
+              sans: ["Plus Jakarta Sans", "system-ui", "sans-serif"],
+              mono: ["IBM Plex Mono", "monospace"],
+            },
+            colors: {
+              paper: "#FAF8F5",
+              paperWarm: "#F3EFE8",
+              ink: "#14211D",
+              inkMuted: "#4A5A54",
+              terracotta: "#C85A32",
+              terracottaDark: "#A64623",
+              sage: "#2B6E5B",
+              sageSoft: "#E3EFEA",
+              amberRule: "#D99B43",
+            },
+            boxShadow: {
+              editorial: "0 12px 32px -12px rgba(20, 33, 29, 0.08)",
+              editorialHover: "0 20px 40px -14px rgba(20, 33, 29, 0.14)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Subtle editorial paper texture & scroll reveal styling */
+      body {
+        background-color: #faf8f5;
+        color: #14211d;
+        background-image: radial-gradient(
+          rgba(20, 33, 29, 0.045) 1px,
+          transparent 0
+        );
+        background-size: 24px 24px;
+      }
+
+      .reveal-item {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .reveal-item.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Custom subtle scrollbar */
+      ::-webkit-scrollbar {
+        width: 9px;
+        height: 9px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f3efe8;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #c9c2b6;
+        border-radius: 9999px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #9e9587;
+      }
+    </style>
+  </head>
+  <body
+    class="font-sans antialiased selection:bg-terracotta/15 selection:text-terracottaDark"
+  >
+    <!-- TOP EDITORIAL HEADER -->
+    <header
+      class="sticky top-0 z-40 border-b border-[#E5DFD3] bg-[#FAF8F5]/90 backdrop-blur-md"
+    >
+      <div
+        class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8"
+      >
+        <!-- Brand / Nameplate -->
+        <a href="#top" class="group flex items-center gap-3">
+          <span
+            class="flex h-9 w-9 items-center justify-center rounded-full border border-[#14211D]/20 bg-[#14211D] font-serif text-sm font-semibold text-[#FAF8F5] transition group-hover:border-terracotta group-hover:bg-terracotta"
+          >
+            AZ
+          </span>
+          <div class="leading-tight">
+            <div
+              id="navAuthorName"
+              class="font-serif text-base font-semibold tracking-tight text-[#14211D] group-hover:text-terracotta transition"
+            >
+              Azeez Zulikifli
+            </div>
+            <div class="font-mono text-[11px] text-[#4A5A54]">
+              Engineering Journal · Vol. 01
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav
+          class="hidden md:flex items-center gap-7 text-sm font-medium text-[#4A5A54]"
+        >
+          <a href="#about" class="transition hover:text-[#14211D]">About</a>
+          <a href="#skills" class="transition hover:text-[#14211D]">Skills</a>
+          <a href="#journey" class="transition hover:text-[#14211D]">Journey</a>
+          <a href="#goals" class="transition hover:text-[#14211D]">Goals</a>
+          <a href="#contact" class="transition hover:text-[#14211D]">Contact</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <div class="flex items-center md:hidden">
+          <button
+            id="mobileToggleBtn"
+            type="button"
+            aria-label="Toggle Menu"
+            class="inline-flex items-center justify-center rounded-full border border-[#14211D]/15 bg-[#F3EFE8] p-2 text-[#14211D] transition hover:bg-[#E8E2D5]"
+          >
+            <svg
+              id="iconHamburger"
+              class="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 7h16M4 12h16M4 17h16"
+              />
+            </svg>
+            <svg
+              id="iconClose"
+              class="hidden h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer Menu -->
+      <div
+        id="mobileNavDrawer"
+        class="hidden border-t border-[#E5DFD3] bg-[#FAF8F5] px-4 py-4 md:hidden"
+      >
+        <nav
+          class="flex flex-col space-y-1.5 text-sm font-medium text-[#14211D]"
+        >
+          <a
+            href="#about"
+            class="mobile-link rounded-xl px-3.5 py-2.5 transition hover:bg-[#F3EFE8]"
+            >About Me</a
+          >
+          <a
+            href="#skills"
+            class="mobile-link rounded-xl px-3.5 py-2.5 transition hover:bg-[#F3EFE8]"
+            >Skills</a
+          >
+          <a
+            href="#journey"
+            class="mobile-link rounded-xl px-3.5 py-2.5 transition hover:bg-[#F3EFE8]"
+            >My Journey</a
+          >
+          <a
+            href="#goals"
+            class="mobile-link rounded-xl px-3.5 py-2.5 transition hover:bg-[#F3EFE8]"
+            >Career Goals</a
+          >
+          <a
+            href="#contact"
+            class="mobile-link rounded-xl px-3.5 py-2.5 transition hover:bg-[#F3EFE8]"
+            >Contact</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- 1. HERO SECTION -->
+      <section
+        class="mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 sm:pt-20 sm:pb-24 lg:px-8"
+      >
+        <div
+          class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12"
+        >
+          <!-- Primary Editorial Column -->
+          <div class="lg:col-span-7 space-y-6">
+            <div
+              class="inline-flex flex-wrap items-center gap-2 rounded-full border border-sage/25 bg-sageSoft px-3.5 py-1 font-mono text-xs font-medium text-sage"
+            >
+              <span class="h-2 w-2 rounded-full bg-sage"></span>
+              <span>Aspiring Software Engineer · Documenting Every Step</span>
+            </div>
+
+            <div class="space-y-2">
+              <p
+                class="font-mono text-xs uppercase tracking-[0.2em] text-terracotta font-semibold"
+              >
+                Personal Bio &amp; Developer Log
+              </p>
+              <h1
+                id="heroNameDisplay"
+                class="font-serif text-4xl font-bold tracking-tight text-[#14211D] sm:text-6xl lg:text-[4.1rem] lg:leading-[1.06]"
+              >
+                Azeez Zulikifli
+              </h1>
+            </div>
+
+            <p
+              class="font-serif text-2xl italic font-medium text-terracotta sm:text-3xl"
+            >
+              Code in Progress. Systems in Mind.
+            </p>
+
+            <p
+              class="max-w-2xl text-base leading-relaxed text-[#4A5A54] sm:text-lg"
+            >
+              I am a software developer in training documenting my deliberate,
+              step-by-step path toward becoming a professional software
+              engineer. From crafting clean web markup and styling to automating
+              workflows in the shell and writing structured Python logic, I
+              build in public so every lesson becomes a foundation for bigger
+              systems.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a
+                href="#journey"
+                class="inline-flex items-center gap-2 rounded-full bg-[#14211D] px-6 py-3.5 text-sm font-semibold text-[#FAF8F5] shadow-editorial transition hover:bg-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/40"
+              >
+                <span>Read My Journey</span>
+                <svg
+                  class="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M17 8l4 4m0 0l-4 4m4-4H3"
+                  />
+                </svg>
+              </a>
+
+              <a
+                href="#contact"
+                class="inline-flex items-center gap-2 rounded-full border border-[#14211D]/20 bg-[#F3EFE8] px-6 py-3.5 text-sm font-semibold text-[#14211D] transition hover:border-[#14211D] hover:bg-[#EAE3D5] focus:outline-none focus:ring-2 focus:ring-[#14211D]/20"
+              >
+                <span>Connect With Azeez</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Editorial Dispatch Card (Right Column) -->
+          <div class="lg:col-span-5">
+            <div
+              class="rounded-3xl border border-[#E2DBD0] bg-[#F3EFE8]/85 p-6 sm:p-8 shadow-editorial"
+            >
+              <div
+                class="flex items-center justify-between border-b border-[#DFD8CA] pb-4"
+              >
+                <span
+                  class="font-mono text-xs font-semibold uppercase tracking-wider text-[#4A5A54]"
+                  >Field Notes</span
+                >
+                <span
+                  class="rounded-md bg-amberRule/20 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#8A5A14]"
+                >
+                  Active Log
+                </span>
+              </div>
+
+              <blockquote
+                class="mt-5 font-serif text-lg leading-relaxed text-[#14211D]"
+              >
+                “Good engineering isn’t about memorizing syntax—it’s about
+                asking clear questions, respecting constraints, and making
+                complex behavior easy to reason about.”
+              </blockquote>
+
+              <div
+                class="mt-6 space-y-3 border-t border-[#DFD8CA] pt-5 text-sm"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="text-[#4A5A54]">Current Focus</span>
+                  <span class="font-mono text-xs font-semibold text-sage"
+                    >Python &amp; Problem Solving</span
+                  >
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-[#4A5A54]">Everyday Tools</span>
+                  <span class="font-mono text-xs font-semibold text-[#14211D]"
+                    >HTML · CSS · Shell · Git</span
+                  >
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-[#4A5A54]">Next Horizon</span>
+                  <span class="font-mono text-xs font-semibold text-terracotta"
+                    >Databases &amp; System Design</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ABOUT ME SECTION -->
+      <section
+        id="about"
+        class="border-t border-[#E5DFD3] bg-[#F3EFE8]/55 py-16 sm:py-24"
+      >
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div
+            class="reveal-item grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14"
+          >
+            <!-- Section Heading & Personality Snapshot -->
+            <div class="lg:col-span-4 space-y-5">
+              <div>
+                <span
+                  class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-terracotta"
+                  >01 · About Me</span
+                >
+                <h2
+                  class="mt-2 font-serif text-3xl font-bold tracking-tight text-[#14211D] sm:text-4xl"
+                >
+                  Analytical mind, hands-on builder.
+                </h2>
+              </div>
+
+              <div
+                class="rounded-2xl border border-[#E2DBD0] bg-[#FAF8F5] p-5 space-y-3"
+              >
+                <div
+                  class="font-mono text-xs font-semibold uppercase tracking-wider text-sage"
+                >
+                  Character Traits
+                </div>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <span
+                    class="rounded-full bg-[#F3EFE8] border border-[#DFD8CA] px-3 py-1 text-xs font-medium text-[#14211D]"
+                    >Analytical</span
+                  >
+                  <span
+                    class="rounded-full bg-[#F3EFE8] border border-[#DFD8CA] px-3 py-1 text-xs font-medium text-[#14211D]"
+                    >Curious</span
+                  >
+                  <span
+                    class="rounded-full bg-[#F3EFE8] border border-[#DFD8CA] px-3 py-1 text-xs font-medium text-[#14211D]"
+                    >Hands-On</span
+                  >
+                  <span
+                    class="rounded-full bg-[#F3EFE8] border border-[#DFD8CA] px-3 py-1 text-xs font-medium text-[#14211D]"
+                    >Methodical</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Biography & Passions Narrative -->
+            <div class="lg:col-span-8 space-y-6">
+              <div
+                class="rounded-3xl border border-[#E2DBD0] bg-[#FAF8F5] p-6 sm:p-9 shadow-editorial space-y-5"
+              >
+                <p
+                  class="text-base sm:text-[17px] leading-relaxed text-[#14211D]"
+                >
+                  I’m <strong>Azeez Zulikifli</strong>, a developer on an
+                  intentional journey to master software engineering from the
+                  ground up. Rather than chasing shortcuts, I approach learning
+                  like an investigation: testing assumptions, reading error
+                  messages closely, and understanding why a piece of code works
+                  before moving to the next layer.
+                </p>
+                <p class="text-base leading-relaxed text-[#4A5A54]">
+                  Outside of writing code, I love building practical software
+                  utilities, exploring how databases structure and retrieve
+                  information, thinking through system design trade-offs, and
+                  keeping up with modern developments across the tech ecosystem.
+                  Whether I’m refining a layout, scripting a repetitive
+                  command-line task, or sketching out data flow on paper, I
+                  enjoy turning abstract ideas into working tools.
+                </p>
+
+                <!-- What I'm Passionate About -->
+                <div class="border-t border-[#E8E2D5] pt-6">
+                  <h3
+                    class="font-serif text-xl font-semibold text-[#14211D] mb-4"
+                  >
+                    What I’m Passionate About
+                  </h3>
+                  <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    <div
+                      class="rounded-2xl border border-[#E6E0D4] bg-[#FAF8F5] p-4"
+                    >
+                      <div
+                        class="font-mono text-xs font-semibold text-terracotta"
+                      >
+                        RELIABILITY
+                      </div>
+                      <h4 class="mt-1 text-sm font-bold text-[#14211D]">
+                        Ideas into Dependable Code
+                      </h4>
+                      <p class="mt-1.5 text-xs leading-relaxed text-[#4A5A54]">
+                        Turning concepts into resilient software that handles
+                        edge cases calmly and predictably.
+                      </p>
+                    </div>
+
+                    <div
+                      class="rounded-2xl border border-[#E6E0D4] bg-[#FAF8F5] p-4"
+                    >
+                      <div class="font-mono text-xs font-semibold text-sage">
+                        CLARITY
+                      </div>
+                      <h4 class="mt-1 text-sm font-bold text-[#14211D]">
+                        Clear Problem-Solving
+                      </h4>
+                      <p class="mt-1.5 text-xs leading-relaxed text-[#4A5A54]">
+                        Decomposing messy requirements into clean, modular steps
+                        anyone on a team can follow.
+                      </p>
+                    </div>
+
+                    <div
+                      class="rounded-2xl border border-[#E6E0D4] bg-[#FAF8F5] p-4"
+                    >
+                      <div
+                        class="font-mono text-xs font-semibold text-[#9C6418]"
+                      >
+                        MOMENTUM
+                      </div>
+                      <h4 class="mt-1 text-sm font-bold text-[#14211D]">
+                        Continuous Growth
+                      </h4>
+                      <p class="mt-1.5 text-xs leading-relaxed text-[#4A5A54]">
+                        Showing up consistently, refining old habits, and
+                        growing stronger through every project built.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SKILLS SECTION (WITH INTERACTIVE FILTER & FOCUS STATES) -->
+      <section id="skills" class="border-t border-[#E5DFD3] py-16 sm:py-24">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div
+            class="reveal-item flex flex-col justify-between gap-6 md:flex-row md:items-end mb-10"
+          >
+            <div>
+              <span
+                class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-terracotta"
+                >02 · Core Skills</span
+              >
+              <h2
+                class="mt-2 font-serif text-3xl font-bold tracking-tight text-[#14211D] sm:text-4xl"
+              >
+                Tools &amp; Languages in Practice
+              </h2>
+              <p class="mt-2 max-w-xl text-sm sm:text-base text-[#4A5A54]">
+                Select a skill filter or click any card to highlight how Azeez
+                applies it alongside Git, CLI workflows, and structured
+                problem-solving.
+              </p>
+            </div>
+
+            <!-- Interactive Filter Pills -->
+            <div
+              id="skillFilterBar"
+              class="flex flex-wrap gap-2"
+              role="group"
+              aria-label="Filter skills"
+            >
+              <button
+                data-filter="all"
+                type="button"
+                class="skill-filter-btn active rounded-full bg-[#14211D] px-4 py-2 font-mono text-xs font-medium text-[#FAF8F5] transition"
+              >
+                All (4)
+              </button>
+              <button
+                data-filter="html"
+                type="button"
+                class="skill-filter-btn rounded-full border border-[#14211D]/15 bg-[#F3EFE8] px-4 py-2 font-mono text-xs font-medium text-[#14211D] transition hover:border-terracotta hover:text-terracotta"
+              >
+                HTML
+              </button>
+              <button
+                data-filter="css"
+                type="button"
+                class="skill-filter-btn rounded-full border border-[#14211D]/15 bg-[#F3EFE8] px-4 py-2 font-mono text-xs font-medium text-[#14211D] transition hover:border-sage hover:text-sage"
+              >
+                CSS
+              </button>
+              <button
+                data-filter="shell"
+                type="button"
+                class="skill-filter-btn rounded-full border border-[#14211D]/15 bg-[#F3EFE8] px-4 py-2 font-mono text-xs font-medium text-[#14211D] transition hover:border-terracotta hover:text-terracotta"
+              >
+                Shell
+              </button>
+              <button
+                data-filter="python"
+                type="button"
+                class="skill-filter-btn rounded-full border border-[#14211D]/15 bg-[#F3EFE8] px-4 py-2 font-mono text-xs font-medium text-[#14211D] transition hover:border-sage hover:text-sage"
+              >
+                Python
+              </button>
+            </div>
+          </div>
+
+          <!-- Skills Cards Grid -->
+          <div
+            id="skillsGrid"
+            class="reveal-item grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
+          >
+            <!-- HTML Card -->
+            <article
+              data-skill="html"
+              tabindex="0"
+              class="skill-card cursor-pointer rounded-3xl border border-[#E2DBD0] bg-[#FAF8F5] p-6 shadow-editorial transition duration-300 hover:-translate-y-1 hover:shadow-editorialHover focus:outline-none focus:ring-2 focus:ring-terracotta"
+            >
+              <div class="flex items-center justify-between">
+                <span
+                  class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-terracotta/10 font-mono text-sm font-bold text-terracotta"
+                >
+                  &lt;/&gt;
+                </span>
+                <span
+                  class="rounded-full bg-[#F3EFE8] px-3 py-1 font-mono text-[11px] font-medium text-[#4A5A54]"
+                >
+                  Structure
+                </span>
+              </div>
+              <h3 class="mt-5 font-serif text-2xl font-bold text-[#14211D]">
+                HTML
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#4A5A54]">
+                Writing semantic markup, accessible landmarks, structured forms,
+                and clean document hierarchy that give interfaces a sturdy
+                skeleton.
+              </p>
+              <div
+                class="mt-5 flex flex-wrap gap-1.5 border-t border-[#ECE6DA] pt-4 font-mono text-[11px] text-[#4A5A54]"
+              >
+                <span class="rounded-md bg-[#F3EFE8] px-2 py-0.5"
+                  >Semantic Tags</span
+                >
+                <span class="rounded-md bg-[#F3EFE8] px-2 py-0.5"
+                  >Accessibility</span
+                >
+                <span class="rounded-md bg-[#F3EFE8] px-2 py-0.5">Forms</span>
+              </div>
+            </article>
+
+            <!-- CSS Card -->
+            <article
+              data-skill="css"
+              tabindex="0"
+              class="skill-card cursor-pointer rounded-3xl border border-[#E2DBD0] bg-[#FAF8F5] p-6 shadow-editorial transition duration-300 hover:-translate-y-1 hover:shadow-editorialHover focus:outline-none focus:ring-2 focus:ring-sage"
+            >
+              <div class="flex items-center justify-between">
+                <span
+                  class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-sage/10 font-mono text-sm font-bold text-sage"
+                >
+                  { }
+                </span>
+                <span
+                  class="rounded-full bg-[#F3EFE8] px-3 py-1 font-mono text-[11px] font-medium text-[#4A5A54]"
+                >
+                  Presentation
+                </span>
+              </div>
+              <h3 class="mt-5 font-serif text-2xl font-bold text-[#14211D]">
+                CSS
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#4A5A54]">
+                Building responsive layouts with Flexbox and Grid, intentional
+                spacing, readable typography, and calm visual hierarchy across
+                screen sizes.
+              </p>
+              <div
+                class="mt-5 flex flex-wrap gap-1.5 border-t border-[#ECE6DA] pt-4 font-mono text-[11px] text-[#4A5A54]"
+              >
+                <span class="rounded-md bg-[#F3EFE8] px-2 py-0.5"
+                  >Flexbox &amp; Grid</span
+                >
+                <span class="rounded-md bg-[#F3EFE8] px-2 py-0.5"
+                  >Responsive UI</span
+                >
+                <span class="rounded-md bg-[#F3EFE8] px-2 py-0.5"
+                  >Design Tokens</span
+                >
+              </div>
+            </article>
+
+            <!-- Shell Card -->
+            <article
+              data-skill="shell"
+              tabindex="0"
+              class="skill-card cursor-pointer rounded-3xl border border-[#E2DBD0] bg-[#FAF8F5] p-6 shadow-editorial transition duration-300 hover:-translate-y-1 hover:shadow-editorialHover focus:outline-none focus:ring-2 focus:ring-terracotta"
+            >
+              <div class="flex items-center justify-between">
+                <span
+                  class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-terracotta/10 font-mono text-sm font-bold text-terracotta"
+                >
+                  $_
+                </span>
+                <span
+                  class="rounded-full bg-[#F3EFE8] px-3 py-1 font-mono text-[11px] font-medium text-[#4A5A54]"
+                >
+                  CLI &amp; Automation
+                </span>
+              </div>
+              <h3 class="mt-5 font-serif text-2xl font-bold text-[#14211D]">
+                Shell
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#4A5A54]">
+                Navigating Unix/Linux environments, chaining pipes and
+                redirections, managing files and permissions, and writing
+                scripts for routine automation.
+              </p>
+              <div
+                class="mt-5 flex flex-wrap gap-1.5 border-t border-[#ECE6DA] pt-4 font-mono text-[11px] text-[#4A5A54]"
+              >
+                <span class="rounded-md bg-[#F3EFE8] px-2 py-0.5"
+                  >Bash Scripts</span
+                >
+                <span class="rounded-md bg-[#F3EFE8] px-2 py-0.5"
+                  >Pipes &amp; I/O</span
+                >
+                <span class="rounded-md bg-[#F3EFE8] px-2 py-0.5"
+                  >Git &amp; CLI</span
+                >
+              </div>
+            </article>
+
+            <!-- Python Card -->
+            <article
+              data-skill="python"
+              tabindex="0"
+              class="skill-card cursor-pointer rounded-3xl border border-[#E2DBD0] bg-[#FAF8F5] p-6 shadow-editorial transition duration-300 hover:-translate-y-1 hover:shadow-editorialHover focus:outline-none focus:ring-2 focus:ring-sage"
+            >
+              <div class="flex items-center justify-between">
+                <span
+                  class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-sage/10 font-mono text-sm font-bold text-sage"
+                >
+                  py()
+                </span>
+                <span
+                  class="rounded-full bg-[#F3EFE8] px-3 py-1 font-mono text-[11px] font-medium text-[#4A5A54]"
+                >
+                  Logic &amp; Scripting
+                </span>
+              </div>
+              <h3 class="mt-5 font-serif text-2xl font-bold text-[#14211D]">
+                Python
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#4A5A54]">
+                Developing clear, modular scripts, practicing algorithmic
+                problem-solving, working with core data structures, and
+                organizing clean application logic.
+              </p>
+              <div
+                class="mt-5 flex flex-wrap gap-1.5 border-t border-[#ECE6DA] pt-4 font-mono text-[11px] text-[#4A5A54]"
+              >
+                <span class="rounded-md bg-[#F3EFE8] px-2 py-0.5"
+                  >Problem Solving</span
+                >
+                <span class="rounded-md bg-[#F3EFE8] px-2 py-0.5"
+                  >Data Structures</span
+                >
+                <span class="rounded-md bg-[#F3EFE8] px-2 py-0.5"
+                  >Automation</span
+                >
+              </div>
+            </article>
+          </div>
+
+          <!-- Subtle Supporting Context Bar -->
+          <div
+            class="reveal-item mt-6 rounded-2xl border border-[#E5DFD3] bg-[#F3EFE8]/70 px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm text-[#4A5A54]"
+          >
+            <span class="font-medium text-[#14211D]"
+              >Supporting daily habits:</span
+            >
+            <span class="font-mono text-xs"
+              >Version control with Git · Command-line fluency · Systematic
+              debugging · Step-by-step problem decomposition</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. MY JOURNEY SECTION (STEPPED / SPLIT EDITORIAL TIMELINE) -->
+      <section
+        id="journey"
+        class="border-t border-[#E5DFD3] bg-[#F3EFE8]/55 py-16 sm:py-24"
+      >
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="reveal-item max-w-2xl mb-12">
+            <span
+              class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-terracotta"
+              >03 · My Journey</span
+            >
+            <h2
+              class="mt-2 font-serif text-3xl font-bold tracking-tight text-[#14211D] sm:text-4xl"
+            >
+              How My Engineering Foundation Took Shape
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-[#4A5A54]">
+              A stepped progression from visual web fundamentals and shell
+              automation to Python programming and systems building.
+            </p>
+          </div>
+
+          <!-- Stepped 4-Stage Editorial Progression -->
+          <div
+            class="reveal-item grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4"
+          >
+            <!-- Step 1 -->
+            <div
+              class="relative rounded-3xl border border-[#E2DBD0] bg-[#FAF8F5] p-6 shadow-editorial flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-bold text-sage"
+                    >STAGE 01</span
+                  >
+                  <span
+                    class="rounded-full bg-sageSoft px-2.5 py-0.5 font-mono text-[11px] font-medium text-sage"
+                  >
+                    Foundational
+                  </span>
+                </div>
+                <h3 class="mt-4 font-serif text-xl font-bold text-[#14211D]">
+                  HTML &amp; CSS Web Craft
+                </h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-[#4A5A54]">
+                  Started with how interfaces are structured and styled on the
+                  web—learning semantic HTML, layout grids, responsive design,
+                  and visual discipline.
+                </p>
+              </div>
+              <div
+                class="mt-6 border-t border-[#ECE6DA] pt-3.5 font-mono text-[11px] text-[#4A5A54]"
+              >
+                Outcome: Structured, responsive UIs
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div
+              class="relative rounded-3xl border border-[#E2DBD0] bg-[#FAF8F5] p-6 shadow-editorial flex flex-col justify-between lg:mt-4"
+            >
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-bold text-terracotta"
+                    >STAGE 02</span
+                  >
+                  <span
+                    class="rounded-full bg-[#F3EFE8] border border-[#DFD8CA] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#14211D]"
+                  >
+                    Systems Fluency
+                  </span>
+                </div>
+                <h3 class="mt-4 font-serif text-xl font-bold text-[#14211D]">
+                  Command Line &amp; Shell
+                </h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-[#4A5A54]">
+                  Moved into the terminal to build comfort with file systems,
+                  permissions, text streams, and shell scripting—making everyday
+                  workflows faster and repeatable.
+                </p>
+              </div>
+              <div
+                class="mt-6 border-t border-[#ECE6DA] pt-3.5 font-mono text-[11px] text-[#4A5A54]"
+              >
+                Outcome: Confident CLI &amp; automation
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div
+              class="relative rounded-3xl border-2 border-terracotta/50 bg-[#FAF8F5] p-6 shadow-editorialHover flex flex-col justify-between lg:mt-8"
+            >
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-bold text-terracotta"
+                    >STAGE 03</span
+                  >
+                  <span
+                    class="rounded-full bg-terracotta/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-terracottaDark"
+                  >
+                    Core Focus
+                  </span>
+                </div>
+                <h3 class="mt-4 font-serif text-xl font-bold text-[#14211D]">
+                  Programming Logic in Python
+                </h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-[#4A5A54]">
+                  Deepening algorithmic thinking, data structures, functions,
+                  and clean modular code in Python to solve problems logically
+                  and cleanly.
+                </p>
+              </div>
+              <div
+                class="mt-6 border-t border-[#ECE6DA] pt-3.5 font-mono text-[11px] text-terracottaDark font-medium"
+              >
+                Outcome: Structured logic &amp; scripts
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div
+              class="relative rounded-3xl border border-[#E2DBD0] bg-[#FAF8F5] p-6 shadow-editorial flex flex-col justify-between lg:mt-12"
+            >
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-bold text-sage"
+                    >STAGE 04</span
+                  >
+                  <span
+                    class="rounded-full bg-amberRule/20 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#8A5A14]"
+                  >
+                    Ongoing
+                  </span>
+                </div>
+                <h3 class="mt-4 font-serif text-xl font-bold text-[#14211D]">
+                  Systems &amp; Project Building
+                </h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-[#4A5A54]">
+                  Expanding into databases, backend architecture, and full
+                  practical projects while documenting lessons learned along the
+                  way.
+                </p>
+              </div>
+              <div
+                class="mt-6 border-t border-[#ECE6DA] pt-3.5 font-mono text-[11px] text-[#4A5A54]"
+              >
+                Outcome: End-to-end engineering craft
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. GOALS SECTION -->
+      <section id="goals" class="border-t border-[#E5DFD3] py-16 sm:py-24">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="reveal-item max-w-2xl mb-12">
+            <span
+              class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-terracotta"
+              >04 · Career Goals</span
+            >
+            <h2
+              class="mt-2 font-serif text-3xl font-bold tracking-tight text-[#14211D] sm:text-4xl"
+            >
+              Where This Path Is Heading
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-[#4A5A54]">
+              Long-term milestones focused on engineering maturity, real-world
+              impact, and shared learning.
+            </p>
+          </div>
+
+          <div class="reveal-item grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div
+              class="rounded-3xl border border-[#E2DBD0] bg-[#FAF8F5] p-7 shadow-editorial transition hover:border-[#14211D]/30"
+            >
+              <div class="flex items-center gap-3">
+                <span
+                  class="flex h-8 w-8 items-center justify-center rounded-full bg-[#14211D] font-mono text-xs font-semibold text-[#FAF8F5]"
+                  >01</span
+                >
+                <h3 class="font-serif text-xl font-bold text-[#14211D]">
+                  Grow Into a Production-Ready Software Engineer
+                </h3>
+              </div>
+              <p class="mt-3.5 text-sm leading-relaxed text-[#4A5A54]">
+                Build the technical depth, debugging discipline, and
+                collaborative habits required to contribute reliably to real
+                engineering teams and production codebases.
+              </p>
+            </div>
+
+            <div
+              class="rounded-3xl border border-[#E2DBD0] bg-[#FAF8F5] p-7 shadow-editorial transition hover:border-[#14211D]/30"
+            >
+              <div class="flex items-center gap-3">
+                <span
+                  class="flex h-8 w-8 items-center justify-center rounded-full bg-terracotta font-mono text-xs font-semibold text-white"
+                  >02</span
+                >
+                <h3 class="font-serif text-xl font-bold text-[#14211D]">
+                  Ship Real-World Tools &amp; Applications
+                </h3>
+              </div>
+              <p class="mt-3.5 text-sm leading-relaxed text-[#4A5A54]">
+                Design and launch practical software tools and web applications
+                that solve everyday problems with clarity, speed, and thoughtful
+                user experience.
+              </p>
+            </div>
+
+            <div
+              class="rounded-3xl border border-[#E2DBD0] bg-[#FAF8F5] p-7 shadow-editorial transition hover:border-[#14211D]/30"
+            >
+              <div class="flex items-center gap-3">
+                <span
+                  class="flex h-8 w-8 items-center justify-center rounded-full bg-sage font-mono text-xs font-semibold text-white"
+                  >03</span
+                >
+                <h3 class="font-serif text-xl font-bold text-[#14211D]">
+                  Master Backend &amp; Data Fundamentals
+                </h3>
+              </div>
+              <p class="mt-3.5 text-sm leading-relaxed text-[#4A5A54]">
+                Strengthen command over relational and structured data modeling,
+                APIs, state management, and system design trade-offs so
+                applications scale cleanly.
+              </p>
+            </div>
+
+            <div
+              class="rounded-3xl border border-[#E2DBD0] bg-[#FAF8F5] p-7 shadow-editorial transition hover:border-[#14211D]/30"
+            >
+              <div class="flex items-center gap-3">
+                <span
+                  class="flex h-8 w-8 items-center justify-center rounded-full bg-[#9C6418] font-mono text-xs font-semibold text-white"
+                  >04</span
+                >
+                <h3 class="font-serif text-xl font-bold text-[#14211D]">
+                  Share Lessons Learned Along the Way
+                </h3>
+              </div>
+              <p class="mt-3.5 text-sm leading-relaxed text-[#4A5A54]">
+                Keep writing clear notes, project breakdowns, and takeaways so
+                other learners can benefit from mistakes avoided and concepts
+                demystified.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. CONTACT SECTION (LINKS, COPY ACTION & MESSAGE FORM) -->
+      <section
+        id="contact"
+        class="border-t border-[#E5DFD3] bg-[#F3EFE8]/65 py-16 sm:py-24"
+      >
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div
+            class="reveal-item grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start"
+          >
+            <!-- Left Column: Direct Links (LinkedIn, GitHub, Email + Copy) -->
+            <div class="lg:col-span-6 space-y-6">
+              <div>
+                <span
+                  class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-terracotta"
+                  >05 · Contact</span
+                >
+                <h2
+                  class="mt-2 font-serif text-3xl font-bold tracking-tight text-[#14211D] sm:text-4xl"
+                >
+                  Let’s Build or Compare Notes.
+                </h2>
+                <p
+                  class="mt-3 text-sm sm:text-base leading-relaxed text-[#4A5A54]"
+                >
+                  Reach out regarding software engineering opportunities,
+                  project collaborations, learning resources, or simply to say
+                  hello.
+                </p>
+              </div>
+
+              <div class="space-y-3.5">
+                <!-- LinkedIn Card -->
+                <a
+                  id="linkedinAnchor"
+                  href="https://www.linkedin.com/in/zulikifli/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group flex items-center justify-between rounded-2xl border border-[#E2DBD0] bg-[#FAF8F5] p-4 shadow-editorial transition hover:border-[#14211D]/40 hover:shadow-editorialHover"
+                >
+                  <div class="flex items-center gap-3.5 min-w-0">
+                    <span
+                      class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#14211D] text-[#FAF8F5] transition group-hover:bg-terracotta"
+                    >
+                      <svg
+                        class="h-5 w-5"
+                        fill="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
+                        />
+                      </svg>
+                    </span>
+                    <div class="min-w-0">
+                      <div class="text-sm font-bold text-[#14211D]">
+                        LinkedIn
+                      </div>
+                      <div
+                        id="linkedinText"
+                        class="truncate font-mono text-xs text-[#4A5A54]"
+                      >
+                        linkedin.com/in/azeez-zulikifli
+                      </div>
+                    </div>
+                  </div>
+                  <span
+                    class="font-mono text-xs font-medium text-terracotta group-hover:translate-x-0.5 transition"
+                    >Visit &rarr;</span
+                  >
+                </a>
+
+                <!-- GitHub Card -->
+                <a
+                  id="githubAnchor"
+                  href="https://github.com/zulikifli01"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group flex items-center justify-between rounded-2xl border border-[#E2DBD0] bg-[#FAF8F5] p-4 shadow-editorial transition hover:border-[#14211D]/40 hover:shadow-editorialHover"
+                >
+                  <div class="flex items-center gap-3.5 min-w-0">
+                    <span
+                      class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#14211D] text-[#FAF8F5] transition group-hover:bg-sage"
+                    >
+                      <svg
+                        class="h-5 w-5"
+                        fill="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          clip-rule="evenodd"
+                          d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                        />
+                      </svg>
+                    </span>
+                    <div class="min-w-0">
+                      <div class="text-sm font-bold text-[#14211D]">GitHub</div>
+                      <div
+                        id="githubText"
+                        class="truncate font-mono text-xs text-[#4A5A54]"
+                      >
+                        github.com/azeez-zulikifli
+                      </div>
+                    </div>
+                  </div>
+                  <span
+                    class="font-mono text-xs font-medium text-sage group-hover:translate-x-0.5 transition"
+                    >Code &rarr;</span
+                  >
+                </a>
+
+                <!-- Email Card with Direct Mailto + Copy Button -->
+                <div
+                  class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E2DBD0] bg-[#FAF8F5] p-4 shadow-editorial"
+                >
+                  <a
+                    id="emailAnchor"
+                    href="mailto:azeezzulikifli@gmail.com"
+                    class="flex items-center gap-3.5 min-w-0 flex-1 group"
+                  >
+                    <span
+                      class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#14211D] text-[#FAF8F5] transition group-hover:bg-terracotta"
+                    >
+                      <svg
+                        class="h-5 w-5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"
+                        />
+                      </svg>
+                    </span>
+                    <div class="min-w-0">
+                      <div
+                        class="text-sm font-bold text-[#14211D] group-hover:text-terracotta transition"
+                      >
+                        Email
+                      </div>
+                      <div
+                        id="emailText"
+                        class="truncate font-mono text-xs text-[#4A5A54]"
+                      >
+                        azeezzulikifli@gmail.com
+                      </div>
+                    </div>
+                  </a>
+
+                  <button
+                    id="copyEmailActionBtn"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 rounded-full border border-[#14211D]/20 bg-[#F3EFE8] px-3.5 py-1.5 font-mono text-xs font-medium text-[#14211D] transition hover:border-terracotta hover:bg-terracotta hover:text-white"
+                  >
+                    <svg
+                      class="h-3.5 w-3.5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+                      />
+                    </svg>
+                    <span id="copyEmailLabel">Copy Email</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-[#E5DFD3] bg-[#FAF8F5] py-8">
+      <div
+        class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 lg:px-8 sm:text-left"
+      >
+        <p class="font-mono text-xs text-[#4A5A54]">
+          &copy; <span id="yearDisplay">2026</span>
+          <strong class="font-semibold text-[#14211D]">Azeez Zulikifli</strong>.
+          Code in Progress. Systems in Mind.
+        </p>
+        <div class="flex items-center gap-5 font-mono text-xs text-[#4A5A54]">
+          <a href="#top" class="hover:text-terracotta transition">Top &uarr;</a>
+          <button
+            type="button"
+            onclick="openSettingsModal()"
+            class="hover:text-terracotta transition"
+          ></button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- PROFILE LINKS EDITOR MODAL -->
+    <div
+      id="settingsModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-[#14211D]/55 p-4 backdrop-blur-xs"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="settingsModalHeading"
+    >
+      <div
+        class="w-full max-w-md rounded-3xl border border-[#DFD8CA] bg-[#FAF8F5] p-6 sm:p-7 shadow-editorialHover"
+      >
+        <div
+          class="flex items-center justify-between border-b border-[#E5DFD3] pb-4"
+        >
+          <div>
+            <span
+              class="font-mono text-[11px] uppercase tracking-wider text-terracotta"
+              >Profile Configuration</span
+            >
+            <h3
+              id="settingsModalHeading"
+              class="font-serif text-xl font-bold text-[#14211D]"
+            >
+              Update Contact Handles
+            </h3>
+          </div>
+          <button
+            id="closeSettingsBtn"
+            type="button"
+            class="rounded-full p-1.5 text-[#4A5A54] transition hover:bg-[#F3EFE8] hover:text-[#14211D]"
+            aria-label="Close modal"
+          >
+            <svg
+              class="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <form id="settingsForm" class="mt-4 space-y-4">
+          <div>
+            <label
+              for="inputLinkedin"
+              class="block font-mono text-xs font-medium text-[#14211D]"
+              >LinkedIn URL</label
+            >
+            <input
+              id="inputLinkedin"
+              type="url"
+              class="mt-1.5 w-full rounded-xl border border-[#DCD4C6] bg-white px-3.5 py-2 text-sm text-[#14211D] focus:border-terracotta focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label
+              for="inputGithub"
+              class="block font-mono text-xs font-medium text-[#14211D]"
+              >GitHub URL</label
+            >
+            <input
+              id="inputGithub"
+              type="url"
+              class="mt-1.5 w-full rounded-xl border border-[#DCD4C6] bg-white px-3.5 py-2 text-sm text-[#14211D] focus:border-terracotta focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label
+              for="inputEmail"
+              class="block font-mono text-xs font-medium text-[#14211D]"
+              >Email Address</label
+            >
+            <input
+              id="inputEmail"
+              type="email"
+              class="mt-1.5 w-full rounded-xl border border-[#DCD4C6] bg-white px-3.5 py-2 text-sm text-[#14211D] focus:border-terracotta focus:outline-none"
+            />
+          </div>
+
+          <div
+            class="flex items-center justify-between gap-3 pt-3 border-t border-[#E5DFD3]"
+          >
+            <button
+              id="resetHandlesBtn"
+              type="button"
+              class="font-mono text-xs text-[#4A5A54] underline hover:text-terracotta"
+            >
+              Reset Defaults
+            </button>
+
+            <div class="flex items-center gap-2">
+              <button
+                id="cancelSettingsBtn"
+                type="button"
+                class="rounded-full border border-[#14211D]/20 bg-[#F3EFE8] px-4 py-2 text-xs font-semibold text-[#14211D] hover:bg-[#E7E0D3]"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                class="rounded-full bg-[#14211D] px-5 py-2 text-xs font-semibold text-[#FAF8F5] hover:bg-terracotta"
+              >
+                Save Links
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- FLOATING TOAST FEEDBACK -->
+    <div
+      id="toastBanner"
+      class="pointer-events-none fixed bottom-5 right-5 z-50 flex translate-y-3 items-center gap-2 rounded-full border border-[#14211D]/15 bg-[#14211D] px-4 py-2.5 font-mono text-xs font-medium text-[#FAF8F5] opacity-0 shadow-editorialHover transition-all duration-300"
+      role="status"
+      aria-live="polite"
+    >
+      <span class="h-2 w-2 rounded-full bg-amberRule"></span>
+      <span id="toastText">Copied!</span>
+    </div>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+      // Default contact details for Azeez Zulikifli
+      const DEFAULT_HANDLES = {
+        linkedin: "https://www.linkedin.com/in/zulikifli/",
+        github: "https://github.com/zulikifli01",
+        email: "azeezzulikifli@gmail.com",
+      };
+
+      const STORAGE_KEY = "azeez_zulikifli_handles_v1";
+      // ... existing code ... -->
+      // Copy email action
+      document
+        .getElementById("copyEmailActionBtn")
+        .addEventListener("click", () => {
+          const ok = copyStringToClipboard(handles.email);
+          if (ok) {
+            const label = document.getElementById("copyEmailLabel");
+            const prev = label.textContent;
+            label.textContent = "Copied!";
+            showToast(`Copied ${handles.email}`);
+            setTimeout(() => {
+              label.textContent = prev;
+            }, 1800);
+          } else {
+            showToast("Select email address to copy");
+          }
+        });
+
+      // Skills interactive filter & card focus states
+      const filterButtons = document.querySelectorAll(".skill-filter-btn");
+      const skillCards = document.querySelectorAll(".skill-card");
+
+      function setSkillFilter(selected) {
+        filterButtons.forEach((btn) => {
+          const isSelected = btn.dataset.filter === selected;
+          btn.classList.toggle("active", isSelected);
+          if (isSelected) {
+            btn.classList.remove(
+              "border",
+              "border-[#14211D]/15",
+              "bg-[#F3EFE8]",
+              "text-[#14211D]",
+            );
+            btn.classList.add("bg-[#14211D]", "text-[#FAF8F5]");
+          } else {
+            btn.classList.remove("bg-[#14211D]", "text-[#FAF8F5]");
+            btn.classList.add(
+              "border",
+              "border-[#14211D]/15",
+              "bg-[#F3EFE8]",
+              "text-[#14211D]",
+            );
+          }
+        });
+
+        skillCards.forEach((card) => {
+          const matches = selected === "all" || card.dataset.skill === selected;
+          card.classList.toggle("opacity-40", !matches);
+          card.classList.toggle("scale-[0.98]", !matches);
+          card.classList.toggle("ring-2", matches && selected !== "all");
+          card.classList.toggle(
+            "ring-terracotta/60",
+            matches && selected !== "all",
+          );
+        });
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => setSkillFilter(btn.dataset.filter));
+      });
+
+      skillCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          const skill = card.dataset.skill;
+          const currentlyActive = document.querySelector(
+            ".skill-filter-btn.active",
+          )?.dataset.filter;
+          setSkillFilter(currentlyActive === skill ? "all" : skill);
+        });
+      });
+
+      // Settings modal controls
+      const settingsModal = document.getElementById("settingsModal");
+      const inputLinkedin = document.getElementById("inputLinkedin");
+      const inputGithub = document.getElementById("inputGithub");
+      const inputEmail = document.getElementById("inputEmail");
+
+      function openSettingsModal() {
+        inputLinkedin.value = handles.linkedin;
+        inputGithub.value = handles.github;
+        inputEmail.value = handles.email;
+        settingsModal.classList.remove("hidden");
+        settingsModal.classList.add("flex");
+        setTimeout(() => inputLinkedin.focus(), 50);
+      }
+
+      function closeSettingsModal() {
+        settingsModal.classList.add("hidden");
+        settingsModal.classList.remove("flex");
+      }
+
+      document
+        .getElementById("closeSettingsBtn")
+        .addEventListener("click", closeSettingsModal);
+      document
+        .getElementById("cancelSettingsBtn")
+        .addEventListener("click", closeSettingsModal);
+
+      settingsModal.addEventListener("click", (e) => {
+        if (e.target === settingsModal) closeSettingsModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !settingsModal.classList.contains("hidden")) {
+          closeSettingsModal();
+        }
+      });
+
+      document
+        .getElementById("settingsForm")
+        .addEventListener("submit", (e) => {
+          e.preventDefault();
+          const normalize = (val, fallback) => {
+            const v = val.trim();
+            if (!v) return fallback;
+            return /^https?:\/\//i.test(v) ? v : `https://${v}`;
+          };
+
+          handles = {
+            linkedin: normalize(inputLinkedin.value, DEFAULT_HANDLES.linkedin),
+            github: normalize(inputGithub.value, DEFAULT_HANDLES.github),
+            email: inputEmail.value.trim() || DEFAULT_HANDLES.email,
+          };
+
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(handles));
+          } catch (err) {
+            console.warn("Unable to save handles:", err);
+          }
+
+          applyHandles();
+          closeSettingsModal();
+          showToast("Contact links saved!");
+        });
+
+      document
+        .getElementById("resetHandlesBtn")
+        .addEventListener("click", () => {
+          handles = { ...DEFAULT_HANDLES };
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch (err) {
+            console.warn("Unable to clear handles:", err);
+          }
+          applyHandles();
+          closeSettingsModal();
+          showToast("Reset to default handles");
+        });
+
+      // Mobile navigation toggle
+      const mobileToggleBtn = document.getElementById("mobileToggleBtn");
+      const mobileNavDrawer = document.getElementById("mobileNavDrawer");
+      const iconHamburger = document.getElementById("iconHamburger");
+      const iconClose = document.getElementById("iconClose");
+
+      mobileToggleBtn.addEventListener("click", () => {
+        const hidden = mobileNavDrawer.classList.toggle("hidden");
+        iconHamburger.classList.toggle("hidden", !hidden);
+        iconClose.classList.toggle("hidden", hidden);
+      });
+
+      document.querySelectorAll(".mobile-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileNavDrawer.classList.add("hidden");
+          iconHamburger.classList.remove("hidden");
+          iconClose.classList.add("hidden");
+        });
+      });
+
+      // Subtle scroll-reveal observer
+      const revealEls = document.querySelectorAll(".reveal-item");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 },
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
+
+      // Current year & load saved profile handles
+      document.getElementById("yearDisplay").textContent =
+        new Date().getFullYear();
+      loadHandles();
+    </script>
+  </body>
+</html>
